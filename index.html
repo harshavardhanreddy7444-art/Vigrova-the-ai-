@@ -5,104 +5,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b10">
-<title>VGROMA AI | Business Operating System</title>
+<title>VGROMA AI — Business Dashboard</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#090b10;color:#f5f3ed;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
-.logo{font-size:24px;font-weight:800;letter-spacing:2px}
-.logo span{color:#d5ad62}
-.tag{font-size:11px;color:#d5ad62;border:1px solid #80683c;padding:9px 12px;border-radius:20px}
-main{max-width:1050px;margin:auto;padding:60px 7%}
-.eyebrow{color:#d5ad62;letter-spacing:3px;font-size:12px;margin-bottom:18px}
-h1{font-size:clamp(36px,7vw,62px);line-height:1.12}
-h1 span{color:#d5ad62}
-.sub{color:#aaa;line-height:1.8;margin:20px 0 35px;max-width:650px}
-.section{font-size:21px;margin:38px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card,.panel{background:#13161d;border:1px solid #292d35;border-radius:13px;padding:23px}
-.card small{color:#999}
-.value{font-size:27px;margin-top:15px;font-weight:bold}
-.gold{color:#d5ad62}
-label{display:block;color:#bbb;margin:18px 0 8px;font-size:13px}
-input{width:100%;background:#090b10;border:1px solid #343944;border-radius:8px;padding:14px;color:white;font-size:16px}
-button{background:#d5ad62;color:#111;border:0;padding:15px 20px;border-radius:8px;font-weight:bold;margin-top:20px;width:100%;cursor:pointer}
-button:hover{background:#edca83}
-.result{background:#1a1d25;padding:18px;border-radius:9px;margin-top:20px;line-height:2;color:#ddd}
-.insight{background:#171a21;border-left:3px solid #d5ad62;padding:17px;margin-top:12px;color:#ccc;line-height:1.6}
-footer{text-align:center;color:#777;border-top:1px solid #292929;padding:35px 15px;font-size:12px;margin-top:45px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding-top:40px}}
+body{background:#090b10;color:#f4f2ed;font-family:Arial,sans-serif}
+header{padding:20px 6%;border-bottom:1px solid #282a30;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px}
+.logo span,.gold{color:#d6b36b}
+.status{font-size:11px;color:#d6b36b;border:1px solid #69552f;padding:8px 12px;border-radius:20px}
+main{max-width:1100px;margin:auto;padding:35px 6%}
+.eyebrow{color:#d6b36b;font-size:11px;letter-spacing:3px;margin-bottom:12px}
+h1{font-size:clamp(30px,6vw,45px)}
+.sub{color:#92949c;line-height:1.6;margin-top:12px}
+h2{font-size:19px;margin-bottom:18px}
+.section{margin-top:35px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card,.panel{background:#13161d;border:1px solid #292d35;border-radius:12px;padding:20px}
+.card small{color:#9b9da5}
+.value{font-size:24px;font-weight:bold;margin-top:14px;overflow-wrap:anywhere}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;color:#aaa;font-size:13px;margin:14px 0 7px}
+input,select{width:100%;background:#090b10;border:1px solid #353944;border-radius:7px;padding:13px;color:white;font-size:15px}
+button{background:#d6b36b;color:#101010;border:0;padding:13px 18px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:15px}
+button.secondary{background:#242832;color:#eee}
+button.danger{background:#492529;color:#ffb5b5;padding:8px 11px;margin:0}
+button:active{opacity:.8}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #292d35}
+th{color:#d6b36b}
+.tablewrap{overflow-x:auto}
+.empty{color:#92949c;padding:20px 0}
+.note{font-size:12px;color:#858892;line-height:1.6;margin-top:14px}
+footer{text-align:center;color:#777;border-top:1px solid #292d35;padding:28px;margin-top:40px;font-size:12px}
+@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.forms{grid-template-columns:1fr}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.status{font-size:9px}}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">VGROMA<span> AI</span></div>
-<div class="tag">INDIA FIRST · GLOBAL NEXT</div>
+<div class="status">BUSINESS OS · V2</div>
 </header>
+
 <main>
-<div class="eyebrow">THE BUSINESS OPERATING SYSTEM</div>
-<h1>Understand your business.<br><span>Make smarter moves.</span></h1>
-<p class="sub">A simple way to understand your business income, expenses and pending payments. Better business clarity starts here.</p>
+<div class="eyebrow">BUSINESS INTELLIGENCE</div>
+<h1>Your business, <span class="gold">in control.</span></h1>
+<p class="sub">Track transactions, monitor pending payments and understand your business performance.</p>
 
-<h2 class="section">Business Overview</h2>
+<section class="section">
+<h2>Business Overview</h2>
 <div class="grid">
-<div class="card"><small>Total Income</small><div class="value gold" id="incomeView">₹0</div></div>
-<div class="card"><small>Total Expenses</small><div class="value" id="expenseView">₹0</div></div>
-<div class="card"><small>Net Balance</small><div class="value" id="balanceView">₹0</div></div>
+<div class="card"><small>Total Income</small><div class="value gold" id="totalIncome">₹0</div></div>
+<div class="card"><small>Total Expenses</small><div class="value" id="totalExpense">₹0</div></div>
+<div class="card"><small>Net Profit / Loss</small><div class="value" id="netProfit">₹0</div></div>
+<div class="card"><small>Pending Payments</small><div class="value gold" id="totalPending">₹0</div></div>
 </div>
+</section>
 
-<h2 class="section">Business Calculator</h2>
+<section class="section">
+<div class="forms">
 <div class="panel">
-<p class="sub">Enter sample numbers to calculate your business summary.</p>
-<label for="income">Total Income (₹)</label>
-<input id="income" type="number" min="0" placeholder="Example: 50000">
-<label for="expense">Total Expenses (₹)</label>
-<input id="expense" type="number" min="0" placeholder="Example: 20000">
-<label for="pending">Pending Payments (₹)</label>
-<input id="pending" type="number" min="0" placeholder="Example: 5000">
-<button onclick="calculate()">Calculate My Business</button>
-<div class="result" id="result" aria-live="polite">Your business summary will appear here.</div>
+<h2>Add Transaction</h2>
+<label for="type">Transaction Type</label>
+<select id="type">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+<option value="pending">Pending Payment</option>
+</select>
+<label for="description">Description</label>
+<input id="description" maxlength="80" placeholder="Example: Product sale">
+<label for="amount">Amount (₹)</label>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount">
+<button onclick="addTransaction()">Add Transaction</button>
 </div>
 
-<h2 class="section">Business Insights</h2>
-<div class="insight">01 — Track your income and expenses regularly.</div>
-<div class="insight">02 — Follow up on pending customer payments.</div>
-<div class="insight">03 — Review your business numbers before making decisions.</div>
-
-<div class="panel" style="margin-top:35px">
-<h2>Our Mission</h2>
-<p class="sub">Making business understanding simpler for small businesses around the world.</p>
-<strong class="gold">VGROMA AI — India First. Global Next.</strong>
+<div class="panel">
+<h2>Business Summary</h2>
+<p class="sub" id="summary">Add transactions to see your business summary.</p>
+<div style="margin-top:20px;border-top:1px solid #292d35;padding-top:15px">
+<div class="gold">VGROMA INSIGHT</div>
+<p class="sub" id="insight">Your business insights will appear here.</p>
 </div>
+</div>
+</div>
+</section>
+
+<section class="section panel">
+<h2>Transaction History</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Type</th><th>Description</th><th>Amount</th><th>Action</th></tr>
+</thead>
+<tbody id="transactions"></tbody>
+</table>
+</div>
+<p class="empty" id="empty">No transactions added yet.</p>
+<button class="secondary" onclick="clearAll()">Clear All Demo Data</button>
+<p class="note">This prototype stores information in this browser only. Clearing browser data may erase it. Do not enter confidential business or customer information.</p>
+</section>
 </main>
-<footer>© 2027 VGROMA AI · Early Prototype</footer>
+
+<footer>VGROMA AI · INDIA FIRST · GLOBAL NEXT · 2027</footer>
+
 <script>
-function money(n){return "₹"+n.toLocaleString("en-IN")}
-function calculate(){
- const income=Number(document.getElementById("income").value);
- const expense=Number(document.getElementById("expense").value);
- const pending=Number(document.getElementById("pending").value);
- const result=document.getElementById("result");
- if([income,expense,pending].some(n=>!Number.isFinite(n)||n<0)){
- result.textContent="Please enter valid amounts.";return;
- }
- const balance=income-expense;
- document.getElementById("incomeView").textContent=money(income);
- document.getElementById("expenseView").textContent=money(expense);
- document.getElementById("balanceView").textContent=money(balance);
- result.textContent="";
- const heading=document.createElement("strong");
- heading.textContent="Business Summary";
- result.append(heading,document.createElement("br"));
- [
- "Income: "+money(income),
- "Expenses: "+money(expense),
- "Net balance: "+money(balance),
- "Pending payments: "+money(pending),
- balance>=0?"Income is equal to or higher than expenses.":"Expenses are higher than income.",
- "Note: Pending payments are not included in the net balance."
- ].forEach(line=>{result.append(document.createTextNode(line),document.createElement("br"))});
+const KEY="vgroma_dashboard_v2";
+let records=[];
+
+function load(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"[]");
+  records=Array.isArray(saved)?saved.filter(x=>
+   x && ["income","expense","pending"].includes(x.type) &&
+   typeof x.amount==="number" && Number.isFinite(x.amount) &&
+   x.amount>0 && typeof x.description==="string"
+  ):[];
+ }catch(e){records=[];}
+ render();
 }
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(records));
+  return true;
+ }catch(e){
+  alert("Could not save data in this browser.");
+  return false;
+ }
+}
+
+function money(n){
+ return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});
+}
+
+function addTransaction(){
+ const type=document.getElementById("type").value;
+ const description=document.getElementById("description").value.trim();
+ const amount=Number(document.getElementById("amount").value);
+
+ if(!description){
+  alert("Please enter a description.");return;
+ }
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("Please enter a valid amount.");return;
+ }
+
+ records.push({
+  id:Date.now()+"-"+Math.random().toString(36).slice(2,7),
+  type,description,amount
+ });
+
+ if(save()){
+  document.getElementById("description").value="";
+  document.getElementById("amount").value="";
+  render();
+ }
+}
+
+function removeTransaction(id){
+ records=records.filter(x=>x.id!==id);
+ save();
+ render();
+}
+
+function clearAll(){
+ if(!confirm("Clear all transactions from this browser?"))return;
+ records=[];
+ save();
+ render();
+}
+
+function render(){
+ const income=records.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0);
+ const expense=records.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);
+ const pending=records.filter(x=>x.type==="pending").reduce((s,x)=>s+x.amount,0);
+ const profit=income-expense;
+
+ document.getElementById("totalIncome").textContent=money(income);
+ document.getElementById("totalExpense").textContent=money(expense);
+ document.getElementById("netProfit").textContent=money(profit);
+ document.getElementById("totalPending").textContent=money(pending);
+
+ document.getElementById("summary").textContent=
+  records.length===0
+  ?"Add transactions to see your business summary."
+  :"You have "+records.length+" recorded transactions. Your current net result is "+money(profit)+".";
+
+ document.getElementById("insight").textContent=
+  records.length===0
+  ?"Start by adding an income or expense transaction."
+  :profit>0
+   ?"Recorded income is higher than recorded expenses."
+   :profit<0
+    ?"Recorded expenses are higher than recorded income."
+    :"Recorded income and expenses are equal.";
+
+ const tbody=document.getElementById("transactions");
+ tbody.replaceChildren();
+ document.getElementById("empty").style.display=records.length?"none":"block";
+
+ [...records].reverse().forEach(x=>{
+  const tr=document.createElement("tr");
+  const values=[
+   x.type.charAt(0).toUpperCase()+x.type.slice(1),
+   x.description,
+   money(x.amount)
+  ];
+  values.forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   tr.appendChild(td);
+  });
+  const action=document.createElement("td");
+  const btn=document.createElement("button");
+  btn.className="danger";
+  btn.textContent="Delete";
+  btn.onclick=()=>removeTransaction(x.id);
+  action.appendChild(btn);
+  tr.appendChild(action);
+  tbody.appendChild(tr);
+ });
+}
+load();
 </script>
 </body>
 </html>
