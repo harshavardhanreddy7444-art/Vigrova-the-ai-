@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>VGROMA AI | Business Operating System</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090b10;color:#f5f3ed;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{font-size:24px;font-weight:800;letter-spacing:2px}
+.logo span{color:#d5ad62}
+.tag{font-size:11px;color:#d5ad62;border:1px solid #80683c;padding:9px 12px;border-radius:20px}
+main{max-width:1050px;margin:auto;padding:60px 7%}
+.eyebrow{color:#d5ad62;letter-spacing:3px;font-size:12px;margin-bottom:18px}
+h1{font-size:clamp(36px,7vw,62px);line-height:1.12}
+h1 span{color:#d5ad62}
+.sub{color:#aaa;line-height:1.8;margin:20px 0 35px;max-width:650px}
+.section{font-size:21px;margin:38px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card,.panel{background:#13161d;border:1px solid #292d35;border-radius:13px;padding:23px}
+.card small{color:#999}
+.value{font-size:27px;margin-top:15px;font-weight:bold}
+.gold{color:#d5ad62}
+label{display:block;color:#bbb;margin:18px 0 8px;font-size:13px}
+input{width:100%;background:#090b10;border:1px solid #343944;border-radius:8px;padding:14px;color:white;font-size:16px}
+button{background:#d5ad62;color:#111;border:0;padding:15px 20px;border-radius:8px;font-weight:bold;margin-top:20px;width:100%;cursor:pointer}
+button:hover{background:#edca83}
+.result{background:#1a1d25;padding:18px;border-radius:9px;margin-top:20px;line-height:2;color:#ddd}
+.insight{background:#171a21;border-left:3px solid #d5ad62;padding:17px;margin-top:12px;color:#ccc;line-height:1.6}
+footer{text-align:center;color:#777;border-top:1px solid #292929;padding:35px 15px;font-size:12px;margin-top:45px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding-top:40px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">VGROMA<span> AI</span></div>
+<div class="tag">INDIA FIRST · GLOBAL NEXT</div>
+</header>
+<main>
+<div class="eyebrow">THE BUSINESS OPERATING SYSTEM</div>
+<h1>Understand your business.<br><span>Make smarter moves.</span></h1>
+<p class="sub">A simple way to understand your business income, expenses and pending payments. Better business clarity starts here.</p>
+
+<h2 class="section">Business Overview</h2>
+<div class="grid">
+<div class="card"><small>Total Income</small><div class="value gold" id="incomeView">₹0</div></div>
+<div class="card"><small>Total Expenses</small><div class="value" id="expenseView">₹0</div></div>
+<div class="card"><small>Net Balance</small><div class="value" id="balanceView">₹0</div></div>
+</div>
+
+<h2 class="section">Business Calculator</h2>
+<div class="panel">
+<p class="sub">Enter sample numbers to calculate your business summary.</p>
+<label for="income">Total Income (₹)</label>
+<input id="income" type="number" min="0" placeholder="Example: 50000">
+<label for="expense">Total Expenses (₹)</label>
+<input id="expense" type="number" min="0" placeholder="Example: 20000">
+<label for="pending">Pending Payments (₹)</label>
+<input id="pending" type="number" min="0" placeholder="Example: 5000">
+<button onclick="calculate()">Calculate My Business</button>
+<div class="result" id="result" aria-live="polite">Your business summary will appear here.</div>
+</div>
+
+<h2 class="section">Business Insights</h2>
+<div class="insight">01 — Track your income and expenses regularly.</div>
+<div class="insight">02 — Follow up on pending customer payments.</div>
+<div class="insight">03 — Review your business numbers before making decisions.</div>
+
+<div class="panel" style="margin-top:35px">
+<h2>Our Mission</h2>
+<p class="sub">Making business understanding simpler for small businesses around the world.</p>
+<strong class="gold">VGROMA AI — India First. Global Next.</strong>
+</div>
+</main>
+<footer>© 2027 VGROMA AI · Early Prototype</footer>
+<script>
+function money(n){return "₹"+n.toLocaleString("en-IN")}
+function calculate(){
+ const income=Number(document.getElementById("income").value);
+ const expense=Number(document.getElementById("expense").value);
+ const pending=Number(document.getElementById("pending").value);
+ const result=document.getElementById("result");
+ if([income,expense,pending].some(n=>!Number.isFinite(n)||n<0)){
+ result.textContent="Please enter valid amounts.";return;
+ }
+ const balance=income-expense;
+ document.getElementById("incomeView").textContent=money(income);
+ document.getElementById("expenseView").textContent=money(expense);
+ document.getElementById("balanceView").textContent=money(balance);
+ result.textContent="";
+ const heading=document.createElement("strong");
+ heading.textContent="Business Summary";
+ result.append(heading,document.createElement("br"));
+ [
+ "Income: "+money(income),
+ "Expenses: "+money(expense),
+ "Net balance: "+money(balance),
+ "Pending payments: "+money(pending),
+ balance>=0?"Income is equal to or higher than expenses.":"Expenses are higher than income.",
+ "Note: Pending payments are not included in the net balance."
+ ].forEach(line=>{result.append(document.createTextNode(line),document.createElement("br"))});
+}
+</script>
+</body>
+</html>
